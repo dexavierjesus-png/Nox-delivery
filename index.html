@@ -1,0 +1,186 @@
+HTML 
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nox Delivery Ultimate</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        :root { --orange-nox: #FF5F00; --bg-nox: #0a010d; }
+        body { background: var(--bg-nox); color: white; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.08); border-radius: 20px; }
+        .gradient-nox { background: linear-gradient(135deg, #FF5F00 0%, #FF2E00 100%); }
+        .hidden { display: none; }
+        .active-tab { color: var(--orange-nox) !important; border-bottom: 2px solid var(--orange-nox); }
+        .msg-client { background: var(--orange-nox); border-radius: 15px 15px 2px 15px; align-self: flex-end; padding: 10px; font-size: 12px; max-width: 80%; }
+        .msg-support { background: rgba(255,255,255,0.1); border-radius: 15px 15px 15px 2px; align-self: flex-start; padding: 10px; font-size: 12px; max-width: 80%; }
+        @keyframes pulse-orange { 0% { box-shadow: 0 0 0 0 rgba(255, 95, 0, 0.4); } 70% { box-shadow: 0 0 0 10px rgba(255, 95, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 95, 0, 0); } }
+        .btn-pulse { animation: pulse-orange 2s infinite; }
+    </style>
+</head>
+<body class="pb-24">
+
+    <header class="p-5 flex justify-between items-center sticky top-0 bg-[#0a010d]/95 z-[100] border-b border-white/5">
+        <div class="flex items-center gap-2">
+            <div class="w-8 h-8 gradient-nox rounded-lg flex items-center justify-center font-black">N</div>
+            <h1 class="text-xl font-bold tracking-tighter">NOX <span class="text-orange-500">DELIVERY</span></h1>
+        </div>
+        <div onclick="abrirCarrinho()" class="relative p-2 glass">
+            <i class="fas fa-shopping-cart text-orange-500"></i>
+            <span id="cart-count" class="absolute -top-1 -right-1 bg-white text-black text-[10px] font-bold rounded-full h-4 w-4 flex items-center justify-center hidden">0</span>
+        </div>
+    </header>
+
+    <nav class="flex justify-around bg-[#0a010d] py-3 sticky top-[73px] z-[90] border-b border-white/5">
+        <button onclick="mostrarSecao('loja')" id="btn-loja" class="text-xs font-bold active-tab px-2 pb-1">LOJA</button>
+        <button onclick="mostrarSecao('rastreio')" id="btn-rastreio" class="text-xs font-bold text-gray-500 px-2 pb-1">RASTREIO</button>
+        <button onclick="mostrarSecao('chat')" id="btn-chat" class="text-xs font-bold text-gray-500 px-2 pb-1">CHAT</button>
+        <button onclick="mostrarSecao('videos')" id="btn-videos" class="text-xs font-bold text-gray-500 px-2 pb-1">LIVES</button>
+    </nav>
+
+    <main id="secao-loja" class="p-5 space-y-4">
+        <div class="glass p-4 flex gap-4 items-center">
+            <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=300" class="w-20 h-20 rounded-xl object-cover">
+            <div class="flex-1">
+                <h3 class="font-bold text-sm">Nox Bacon Prime</h3>
+                <p class="text-orange-500 font-bold">R$ 42,90</p>
+                <button onclick="add(this, 'Nox Bacon Prime', 42.90)" class="mt-2 w-full bg-orange-600/20 text-orange-500 py-1.5 rounded-lg text-[10px] font-bold border border-orange-500/30">ADICIONAR</button>
+            </div>
+        </div>
+        <div class="glass p-4 flex gap-4 items-center">
+            <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=300" class="w-20 h-20 rounded-xl object-cover">
+            <div class="flex-1">
+                <h3 class="font-bold text-sm">Pizza de Elite</h3>
+                <p class="text-orange-500 font-bold">R$ 59,90</p>
+                <button onclick="add(this, 'Pizza de Elite', 59.90)" class="mt-2 w-full bg-orange-600/20 text-orange-500 py-1.5 rounded-lg text-[10px] font-bold border border-orange-500/30">ADICIONAR</button>
+            </div>
+        </div>
+    </main>
+
+    <section id="secao-rastreio" class="p-5 hidden space-y-4">
+        <div class="glass h-48 relative overflow-hidden flex items-center justify-center">
+            <div class="text-center">
+                <i class="fas fa-motorcycle text-4xl text-orange-500 mb-2 animate-bounce"></i>
+                <p class="text-[10px] uppercase tracking-widest text-gray-500">Motorista a caminho</p>
+            </div>
+        </div>
+        <div class="glass p-5">
+            <h4 class="text-sm font-bold mb-2">Status do Pedido</h4>
+            <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                <div id="bar" class="h-full gradient-nox" style="width: 45%"></div>
+            </div>
+            <p class="text-[10px] mt-2 text-orange-400">Entrega prevista em 12 min</p>
+        </div>
+    </section>
+
+    <section id="secao-chat" class="p-5 hidden h-[65vh] flex flex-col">
+        <div id="chat-content" class="flex-1 glass p-4 overflow-y-auto flex flex-col gap-3 mb-4 no-scrollbar">
+            <div class="msg-support">Olá! Como posso ajudar com seu pedido?</div>
+        </div>
+        <div class="flex gap-2">
+            <input id="msg-input" type="text" placeholder="Digite..." class="flex-1 glass bg-white/5 px-4 rounded-full text-xs outline-none border-none">
+            <button onclick="sendMsg()" class="w-12 h-12 gradient-nox rounded-full flex items-center justify-center"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </section>
+
+    <section id="secao-videos" class="p-5 hidden space-y-4">
+        <div class="glass overflow-hidden">
+            <iframe class="w-full aspect-video" src="https://www.youtube.com/embed/dQw4w9WgXcQ"></iframe>
+            <div class="p-3"><p class="text-xs font-bold italic">Cooking Live: Nox Experience</p></div>
+        </div>
+    </section>
+
+    <div id="cart-modal" class="fixed inset-0 bg-black/98 z-[200] hidden p-6 flex flex-col">
+        <div class="flex justify-between items-center mb-8">
+            <h2 class="text-xl font-bold">Resumo do <span class="text-orange-500">Pedido</span></h2>
+            <button onclick="fecharCarrinho()" class="text-2xl">&times;</button>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto space-y-4"></div>
+        <div class="mt-auto space-y-4 pt-4 border-t border-white/10">
+            <button onclick="getLoc()" class="w-full bg-blue-600/20 text-blue-400 py-3 rounded-xl text-[10px] font-bold border border-blue-500/20"><i class="fas fa-location-crosshairs mr-2"></i> PEGAR LOCALIZAÇÃO ATUAL</button>
+            <input id="end-input" type="text" placeholder="Endereço de entrega" class="w-full glass bg-white/5 p-4 text-sm outline-none">
+            <div class="flex justify-between text-xl font-bold"><span>Total:</span><span id="cart-total" class="text-orange-500">R$ 0,00</span></div>
+            <button onclick="finalizar()" class="w-full gradient-nox py-4 rounded-2xl font-bold btn-pulse">CONCLUIR NO WHATSAPP</button>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        const myZap = "5511999999999"; // ALTERE PARA O SEU NÚMERO
+
+        function mostrarSecao(id) {
+            ['loja', 'rastreio', 'chat', 'videos'].forEach(s => {
+                document.getElementById('secao-'+s).classList.add('hidden');
+                document.getElementById('btn-'+s).classList.remove('active-tab');
+                document.getElementById('btn-'+s).classList.add('text-gray-500');
+            });
+            document.getElementById('secao-'+id).classList.remove('hidden');
+            document.getElementById('btn-'+id).classList.add('active-tab');
+        }
+
+        function add(btn, n, p) {
+            cart.push({n, p});
+            document.getElementById('cart-count').innerText = cart.length;
+            document.getElementById('cart-count').classList.remove('hidden');
+            btn.innerText = "ADICIONADO!";
+            setTimeout(() => btn.innerText = "ADICIONAR", 1000);
+        }
+
+        function abrirCarrinho() {
+            document.getElementById('cart-modal').classList.remove('hidden');
+            const box = document.getElementById('cart-items');
+            box.innerHTML = "";
+            let t = 0;
+            cart.forEach((i, idx) => {
+                t += i.p;
+                box.innerHTML += `<div class="glass p-4 flex justify-between items-center text-sm"><span>${i.n}</span><b>R$ ${i.p.toFixed(2)}</b></div>`;
+            });
+            document.getElementById('cart-total').innerText = `R$ ${t.toFixed(2)}`;
+        }
+
+        function fecharCarrinho() { document.getElementById('cart-modal').classList.add('hidden'); }
+
+        function sendMsg() {
+            const input = document.getElementById('msg-input');
+            if(!input.value) return;
+            const box = document.getElementById('chat-content');
+            box.innerHTML += `<div class="msg-client">${input.value}</div>`;
+            const val = input.value;
+            input.value = "";
+            setTimeout(() => {
+                box.innerHTML += `<div class="msg-support">Entendido! Vou verificar sobre "${val}" para você agora.</div>`;
+                box.scrollTop = box.scrollHeight;
+            }, 1000);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function getLoc() {
+            if (navigator.geolocation) {
+                document.getElementById('end-input').value = "Buscando GPS...";
+                navigator.geolocation.getCurrentPosition(p => {
+                    const {latitude, longitude} = p.coords;
+                    fetch(`https://nominatim.openstreetmap.org/reverse?lat=${latitude}&lon=${longitude}&format=json`)
+                        .then(r => r.json()).then(d => document.getElementById('end-input').value = d.display_name)
+                        .catch(() => document.getElementById('end-input').value = `${latitude}, ${longitude}`);
+                }, () => alert("Ative o GPS do celular!"));
+            }
+        }
+
+        function finalizar() {
+            const end = document.getElementById('end-input').value;
+            if(!end || cart.length === 0) return alert("Carrinho vazio ou falta endereço!");
+            let texto = "*NOVO PEDIDO NOX*%0A";
+            cart.forEach(i => texto += `- ${i.n} (R$ ${i.p})%0A`);
+            texto += `%0A*Endereço:* ${end}`;
+            window.open(`https://wa.me/${myZap}?text=${texto}`);
+            cart = []; 
+            document.getElementById('cart-count').classList.add('hidden');
+            fecharCarrinho();
+            mostrarSecao('rastreio');
+        }
+    </script>
+</body>
+</html>
